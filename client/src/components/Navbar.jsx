@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import ThemeToggle from './ThemeToggle.jsx'
 
 export default function Navbar({ isSidebarOpen, onToggleSidebar }) {
   return (
@@ -34,12 +35,15 @@ export default function Navbar({ isSidebarOpen, onToggleSidebar }) {
           GDG Chapter Portal
         </Link>
       </div>
-      <Link
-        to="/profile"
-        className="text-small-label font-semibold shrink-0 rounded-md px-3 py-1.5 text-neutral-muted hover:bg-neutral-subtle hover:text-neutral-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus"
-      >
-        Profile
-      </Link>
+      <div className="flex shrink-0 items-center gap-1">
+        <ThemeToggle />
+        <Link
+          to="/profile"
+          className="text-small-label font-semibold shrink-0 rounded-md px-3 py-1.5 text-neutral-muted hover:bg-neutral-subtle hover:text-neutral-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-focus"
+        >
+          Profile
+        </Link>
+      </div>
     </header>
   )
 }
